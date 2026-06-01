@@ -71,7 +71,7 @@ def agent_user(app, client):
         db.session.commit()
         agent_id = user.id
     with app.app_context():
-        return User.query.get(agent_id)
+        return db.session.get(User, agent_id)
 
 
 @pytest.fixture

@@ -14,14 +14,14 @@ comments_bp = Blueprint(
 
 
 def _get_post_or_404(post_id):
-    post = Post.query.get(post_id)
+    post = db.session.get(Post, post_id)
     if not post:
         raise APIError("Post not found", status_code=404)
     return post
 
 
 def _get_comment_or_404(comment_id):
-    comment = Comment.query.get(comment_id)
+    comment = db.session.get(Comment, comment_id)
     if not comment:
         raise APIError("Comment not found", status_code=404)
     return comment
@@ -47,7 +47,7 @@ class PostCommentsView(MethodView):
 
         parent_id = data.get("parent_id")
         if parent_id:
-            parent = Comment.query.get(parent_id)
+            parent = db.session.get(Comment, parent_id)
             if not parent or parent.post_id != post.id:
                 raise APIError("Invalid parent comment", status_code=400)
 

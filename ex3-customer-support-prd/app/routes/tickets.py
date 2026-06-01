@@ -36,7 +36,7 @@ tickets_bp = Blueprint("tickets", __name__, url_prefix="/api/tickets", descripti
 
 
 def _get_ticket_or_404(ticket_id: int) -> Ticket:
-    ticket = Ticket.query.get(ticket_id)
+    ticket = db.session.get(Ticket, ticket_id)
     if not ticket:
         raise APIError("Ticket not found", status_code=404, code="NOT_FOUND")
     return ticket
@@ -336,7 +336,7 @@ class TicketAssignView(MethodView):
                     code="CONFLICT",
                 )
         else:
-            agent = User.query.get(data["agent_id"])
+            agent = db.session.get(User, data["agent_id"])
             if not agent:
                 raise APIError(
                     "Agent not found",

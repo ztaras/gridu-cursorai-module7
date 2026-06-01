@@ -21,7 +21,7 @@ posts_bp = Blueprint("posts", __name__, url_prefix="/api/posts", description="Bl
 
 
 def _get_post_or_404(post_id):
-    post = Post.query.get(post_id)
+    post = db.session.get(Post, post_id)
     if not post:
         raise APIError("Post not found", status_code=404)
     return post
@@ -30,7 +30,7 @@ def _get_post_or_404(post_id):
 def _validate_category(category_id):
     if category_id is None:
         return
-    category = Category.query.get(category_id)
+    category = db.session.get(Category, category_id)
     if not category:
         raise APIError("Category not found", status_code=404)
 

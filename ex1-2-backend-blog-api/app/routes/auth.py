@@ -59,7 +59,7 @@ class RefreshView(MethodView):
     @auth_bp.response(200, TokenResponseSchema)
     def post(self):
         user_id = get_jwt_identity()
-        user = User.query.get(int(user_id))
+        user = db.session.get(User, int(user_id))
         if not user or not user.is_active:
             raise APIError("Invalid or inactive user", status_code=401)
         access_token = create_access_token(identity=str(user.id))

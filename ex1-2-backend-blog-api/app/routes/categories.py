@@ -62,7 +62,7 @@ class CategoryDetailView(MethodView):
         if cached is not None:
             return cached
 
-        category = Category.query.get(category_id)
+        category = db.session.get(Category, category_id)
         if not category:
             raise APIError("Category not found", status_code=404)
 
@@ -73,7 +73,7 @@ class CategoryDetailView(MethodView):
     @categories_bp.arguments(CategoryUpdateSchema)
     @categories_bp.response(200, CategorySchema)
     def put(self, data, category_id):
-        category = Category.query.get(category_id)
+        category = db.session.get(Category, category_id)
         if not category:
             raise APIError("Category not found", status_code=404)
 
@@ -95,7 +95,7 @@ class CategoryDetailView(MethodView):
     @jwt_required()
     @categories_bp.response(204)
     def delete(self, category_id):
-        category = Category.query.get(category_id)
+        category = db.session.get(Category, category_id)
         if not category:
             raise APIError("Category not found", status_code=404)
         if category.posts.count() > 0:
