@@ -1,6 +1,5 @@
-from flask import jsonify
 from flask.views import MethodView
-from flask_jwt_extended import create_access_token, create_refresh_token, jwt_required
+from flask_jwt_extended import create_access_token, create_refresh_token, get_jwt_identity, jwt_required
 from flask_smorest import Blueprint
 
 from app.auth_utils import get_current_user
@@ -59,7 +58,10 @@ class RefreshView(MethodView):
     @jwt_required(refresh=True)
     @auth_bp.response(200, TokenResponseSchema)
     def post(self):
-        user = get_current_user()
+        user_id = get_jwt_identity()
+        user = User.query.get(int(user_id))
+        if not user or not user.is_active:
+            raise APIError("Invalid or inactive user", status_code=401)
         access_token = create_access_token(identity=str(user.id))
         return {
             "access_token": access_token,

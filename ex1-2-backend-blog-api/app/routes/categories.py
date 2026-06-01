@@ -3,6 +3,13 @@ from flask_jwt_extended import jwt_required
 from flask_smorest import Blueprint
 
 from app.auth_utils import get_current_user
+from app.cache_service import (
+    categories_list_key,
+    category_detail_key,
+    get_cached,
+    invalidate_categories,
+    set_cached,
+)
 from app.errors import APIError
 from app.extensions import db
 from app.models import Category
@@ -18,7 +25,14 @@ categories_bp = Blueprint(
 class CategoryListView(MethodView):
     @categories_bp.response(200, CategorySchema(many=True))
     def get(self):
-        return Category.query.order_by(Category.name).all()
+        cache_key = categories_list_key()
+        cached = get_cached(cache_key)
+        if cached is not None:
+            return cached
+
+        categories = Category.query.order_by(Category.name).all()
+        set_cached(cache_key, CategorySchema(many=True).dump(categories))
+        return categories
 
     @jwt_required()
     @categories_bp.arguments(CategoryCreateSchema)
@@ -35,6 +49,7 @@ class CategoryListView(MethodView):
         )
         db.session.add(category)
         db.session.commit()
+        invalidate_categories()
         return category
 
 
@@ -42,9 +57,16 @@ class CategoryListView(MethodView):
 class CategoryDetailView(MethodView):
     @categories_bp.response(200, CategorySchema)
     def get(self, category_id):
+        cache_key = category_detail_key(category_id)
+        cached = get_cached(cache_key)
+        if cached is not None:
+            return cached
+
         category = Category.query.get(category_id)
         if not category:
             raise APIError("Category not found", status_code=404)
+
+        set_cached(cache_key, CategorySchema().dump(category))
         return category
 
     @jwt_required()
@@ -67,6 +89,7 @@ class CategoryDetailView(MethodView):
             category.description = data["description"]
 
         db.session.commit()
+        invalidate_categories()
         return category
 
     @jwt_required()
@@ -81,4 +104,5 @@ class CategoryDetailView(MethodView):
             )
         db.session.delete(category)
         db.session.commit()
+        invalidate_categories()
         return ""

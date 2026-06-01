@@ -9,6 +9,12 @@ def utcnow():
 
 class Post(db.Model):
     __tablename__ = "posts"
+    __table_args__ = (
+        db.Index("ix_posts_status_created_at", "status", "created_at"),
+        db.Index("ix_posts_author_status", "author_id", "status"),
+        db.Index("ix_posts_category_status", "category_id", "status"),
+        db.Index("ix_posts_author_created_at", "author_id", "created_at"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False, index=True)
@@ -16,11 +22,11 @@ class Post(db.Model):
     content = db.Column(db.Text, nullable=False)
     excerpt = db.Column(db.String(500), nullable=True)
     status = db.Column(db.String(20), default="draft", nullable=False, index=True)
-    author_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    author_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
     category_id = db.Column(
         db.Integer, db.ForeignKey("categories.id"), nullable=True, index=True
     )
-    created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime, default=utcnow, nullable=False, index=True)
     updated_at = db.Column(
         db.DateTime, default=utcnow, onupdate=utcnow, nullable=False
     )

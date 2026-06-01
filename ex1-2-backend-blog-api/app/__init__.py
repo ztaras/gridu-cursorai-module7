@@ -12,7 +12,7 @@ load_dotenv()
 
 from app.config import config_by_name
 from app.errors import register_error_handlers
-from app.extensions import api, db, jwt, migrate
+from app.extensions import api, cache, db, jwt, migrate
 from app.routes import auth_bp, categories_bp, comments_bp, posts_bp, search_bp
 
 
@@ -26,6 +26,7 @@ def create_app(config_name=None):
     db.init_app(app)
     migrate.init_app(app, db)
     jwt.init_app(app)
+    cache.init_app(app)
     api.init_app(app)
 
     register_error_handlers(app)

@@ -1,3 +1,4 @@
+from flask_caching import Cache
 from flask_jwt_extended import JWTManager
 from flask_migrate import Migrate
 from flask_smorest import Api
@@ -7,3 +8,4 @@ db = SQLAlchemy()
 migrate = Migrate()
 jwt = JWTManager()
 api = Api()
+cache = Cache()

@@ -9,11 +9,16 @@ def utcnow():
 
 class Comment(db.Model):
     __tablename__ = "comments"
+    __table_args__ = (
+        db.Index("ix_comments_post_parent", "post_id", "parent_id"),
+        db.Index("ix_comments_post_created_at", "post_id", "created_at"),
+        db.Index("ix_comments_author_id", "author_id"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     content = db.Column(db.Text, nullable=False)
     post_id = db.Column(
-        db.Integer, db.ForeignKey("posts.id", ondelete="CASCADE"), nullable=False
+        db.Integer, db.ForeignKey("posts.id", ondelete="CASCADE"), nullable=False, index=True
     )
     author_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     parent_id = db.Column(

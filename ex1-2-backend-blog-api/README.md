@@ -11,6 +11,9 @@ A Flask REST API for a blogging platform with JWT authentication, CRUD operation
 - **Search** — full-text search across posts with category/author filters
 - **Swagger UI** — interactive API docs at `/swagger-ui`
 - **Validation** — Marshmallow schemas with structured error responses
+- **Redis Caching** — version-based cache invalidation for posts, categories, and search
+- **Database Indexes** — composite indexes on frequently queried columns
+- **Test Suite** — pytest with fixtures and 85%+ coverage
 
 ## Tech Stack
 
@@ -18,6 +21,8 @@ A Flask REST API for a blogging platform with JWT authentication, CRUD operation
 - SQLAlchemy + Flask-Migrate
 - Marshmallow
 - Flask-JWT-Extended
+- Redis + Flask-Caching
+- pytest + pytest-cov
 
 ## Setup
 
@@ -30,7 +35,35 @@ cp .env.example .env
 python run.py
 ```
 
+Start Redis locally for caching in development (`redis-server`), or set `REDIS_URL` in `.env`.
+
 The API runs at `http://localhost:5001`. Swagger UI is at `http://localhost:5001/swagger-ui`.
+
+## Testing
+
+```bash
+pytest
+```
+
+The test suite uses in-memory SQLite and SimpleCache. Coverage threshold is enforced at 85%.
+
+## Caching
+
+Read-heavy endpoints cache serialized responses in Redis:
+
+- `GET /api/posts` and `GET /api/posts/<id>`
+- `GET /api/categories` and `GET /api/categories/<id>`
+- `GET /api/search`
+
+Cache keys use version counters that bump on writes, so stale data is never served after mutations.
+
+## Database Indexes
+
+Composite indexes optimize common query patterns:
+
+- Posts: `(status, created_at)`, `(author_id, status)`, `(category_id, status)`
+- Comments: `(post_id, parent_id)`, `(post_id, created_at)`
+- Users: `(is_active)`
 
 ## API Endpoints
 
