@@ -43,7 +43,8 @@ def create_app(config_name=None):
         return jsonify({"status": "ok"})
 
     with app.app_context():
-        db.create_all()
+        if not app.config.get("TESTING"):
+            db.create_all()
 
     return app
 

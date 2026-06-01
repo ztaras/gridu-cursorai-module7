@@ -7,13 +7,18 @@ from app.models import Category, Comment, Post, User
 @pytest.fixture
 def app():
     application = create_app("testing")
-    with application.app_context():
-        db.create_all()
-        cache.clear()
+    ctx = application.app_context()
+    ctx.push()
+    db.create_all()
+    cache.clear()
+    try:
         yield application
+    finally:
         db.session.remove()
         db.drop_all()
         cache.clear()
+        db.engine.dispose()
+        ctx.pop()
 
 
 @pytest.fixture
@@ -65,11 +70,12 @@ def refresh_token(client, register_user):
 @pytest.fixture
 def user(app, register_user, client):
     register_user()
-    return User.query.filter_by(email="test@example.com").first()
+    with app.app_context():
+        return User.query.filter_by(email="test@example.com").first()
 
 
 @pytest.fixture
-def second_user(client):
+def second_user(app, client):
     client.post(
         "/api/auth/register",
         json={
@@ -78,7 +84,8 @@ def second_user(client):
             "password": "secret123",
         },
     )
-    return User.query.filter_by(email="other@example.com").first()
+    with app.app_context():
+        return User.query.filter_by(email="other@example.com").first()
 
 
 @pytest.fixture
