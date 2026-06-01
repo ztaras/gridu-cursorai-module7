@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>blog-api — pytest</title>
+<style>
+body { margin: 0; background: #1e1e1e; color: #d4d4d4; font-family: Menlo, Monaco, Consolas, monospace; }
+.wrap { padding: 24px; }
+h1 { color: #fff; font-size: 18px; margin: 0 0 16px; }
+pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; line-height: 1.45; margin: 0; }
+.pass { color: #4ec9b0; }
+.fail { color: #f48771; }
+</style></head><body><div class="wrap"><h1>blog-api — pytest</h1>
+<pre>============================= test session starts ==============================
+platform darwin -- Python 3.13.10, pytest-9.0.3, pluggy-1.6.0 -- /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 86 items
+
+tests/test_app.py::test_swagger_ui PASSED                                [  1%]
+tests/test_app.py::test_openapi_json PASSED                              [  2%]
+tests/test_auth.py::test_health PASSED                                   [  3%]
+tests/test_auth.py::test_register_success PASSED                         [  4%]
+tests/test_auth.py::test_register_duplicate_email PASSED                 [  5%]
+tests/test_auth.py::test_register_duplicate_username PASSED              [  6%]
+tests/test_auth.py::test_register_validation_error PASSED                [  8%]
+tests/test_auth.py::test_login_success PASSED                            [  9%]
+tests/test_auth.py::test_login_invalid_credentials PASSED                [ 10%]
+tests/test_auth.py::test_login_inactive_user PASSED                      [ 11%]
+tests/test_auth.py::test_me_requires_auth PASSED                         [ 12%]
+tests/test_auth.py::test_me_success PASSED                               [ 13%]
+tests/test_auth.py::test_refresh_token PASSED                            [ 15%]
+tests/test_auth.py::test_refresh_requires_refresh_token PASSED           [ 16%]
+tests/test_auth.py::test_get_current_user_invalid_token PASSED           [ 17%]
+tests/test_auth.py::test_get_current_user_inactive PASSED                [ 18%]
+tests/test_cache.py::test_posts_list_key_changes_on_invalidate PASSED    [ 19%]
+tests/test_cache.py::test_set_and_get_cached PASSED                      [ 20%]
+tests/test_cache.py::test_invalidate_categories_bumps_version PASSED     [ 22%]
+tests/test_cache.py::test_invalidate_search_bumps_version PASSED         [ 23%]
+tests/test_cache.py::test_post_detail_key PASSED                         [ 24%]
+tests/test_cache.py::test_get_cached_missing PASSED                      [ 25%]
+tests/test_cache.py::test_bump_version_fallback PASSED                   [ 26%]
+tests/test_categories.py::test_list_categories PASSED                    [ 27%]
+tests/test_categories.py::test_create_category PASSED                    [ 29%]
+tests/test_categories.py::test_create_category_duplicate PASSED          [ 30%]
+tests/test_categories.py::test_create_category_requires_auth PASSED      [ 31%]
+tests/test_categories.py::test_get_category PASSED                       [ 32%]
+tests/test_categories.py::test_get_category_not_found PASSED             [ 33%]
+tests/test_categories.py::test_update_category PASSED                    [ 34%]
+tests/test_categories.py::test_update_category_duplicate_name PASSED     [ 36%]
+tests/test_categories.py::test_delete_category PASSED                    [ 37%]
+tests/test_categories.py::test_delete_category_with_posts PASSED         [ 38%]
+tests/test_categories.py::test_categories_list_uses_cache PASSED         [ 39%]
+tests/test_categories.py::test_category_create_invalidates_cache PASSED  [ 40%]
+tests/test_comments.py::test_list_comments PASSED                        [ 41%]
+tests/test_comments.py::test_create_comment PASSED                       [ 43%]
+tests/test_comments.py::test_create_nested_comment PASSED                [ 44%]
+tests/test_comments.py::test_create_comment_invalid_parent PASSED        [ 45%]
+tests/test_comments.py::test_create_comment_post_not_found PASSED        [ 46%]
+tests/test_comments.py::test_get_comment PASSED                          [ 47%]
+tests/test_comments.py::test_get_comment_not_found PASSED                [ 48%]
+tests/test_comments.py::test_update_comment PASSED                       [ 50%]
+tests/test_comments.py::test_update_comment_forbidden PASSED             [ 51%]
+tests/test_comments.py::test_delete_comment PASSED                       [ 52%]
+tests/test_comments.py::test_delete_comment_forbidden PASSED             [ 53%]
+tests/test_errors.py::test_api_error_defaults PASSED                     [ 54%]
+tests/test_errors.py::test_api_error_custom_status PASSED                [ 55%]
+tests/test_errors.py::test_validation_error_handler PASSED               [ 56%]
+tests/test_errors.py::test_search_validation_error PASSED                [ 58%]
+tests/test_errors.py::test_not_found_handler PASSED                      [ 59%]
+tests/test_errors.py::test_method_not_allowed PASSED                     [ 60%]
+tests/test_errors.py::test_api_error_handler PASSED                      [ 61%]
+tests/test_errors.py::test_user_password_hash PASSED                     [ 62%]
+tests/test_posts.py::test_list_posts PASSED                              [ 63%]
+tests/test_posts.py::test_list_posts_pagination PASSED                   [ 65%]
+tests/test_posts.py::test_list_posts_filter_by_category PASSED           [ 66%]
+tests/test_posts.py::test_list_posts_filter_by_author PASSED             [ 67%]
+tests/test_posts.py::test_create_post PASSED                             [ 68%]
+tests/test_posts.py::test_create_post_requires_auth PASSED               [ 69%]
+tests/test_posts.py::test_create_post_invalid_category PASSED            [ 70%]
+tests/test_posts.py::test_get_published_post PASSED                      [ 72%]
+tests/test_posts.py::test_get_draft_post_hidden PASSED                   [ 73%]
+tests/test_posts.py::test_get_draft_post_as_author PASSED                [ 74%]
+tests/test_posts.py::test_get_post_not_found PASSED                      [ 75%]
+tests/test_posts.py::test_update_post PASSED                             [ 76%]
+tests/test_posts.py::test_update_post_forbidden PASSED                   [ 77%]
+tests/test_posts.py::test_delete_post PASSED                             [ 79%]
+tests/test_posts.py::test_delete_post_forbidden PASSED                   [ 80%]
+tests/test_posts.py::test_posts_list_uses_cache PASSED                   [ 81%]
+tests/test_posts.py::test_post_create_invalidates_cache PASSED           [ 82%]
+tests/test_search.py::test_search_by_query PASSED                        [ 83%]
+tests/test_search.py::test_search_by_category PASSED                     [ 84%]
+tests/test_search.py::test_search_by_category_name PASSED                [ 86%]
+tests/test_search.py::test_search_by_author PASSED                       [ 87%]
+tests/test_search.py::test_search_no_results PASSED                      [ 88%]
+tests/test_search.py::test_search_unknown_category PASSED                [ 89%]
+tests/test_search.py::test_search_unknown_author PASSED                  [ 90%]
+tests/test_search.py::test_search_invalid_params PASSED                  [ 91%]
+tests/test_search.py::test_search_uses_cache PASSED                      [ 93%]
+tests/test_search.py::test_search_invalidates_on_post_create PASSED      [ 94%]
+tests/test_utils.py::test_slugify_basic PASSED                           [ 95%]
+tests/test_utils.py::test_slugify_special_chars PASSED                   [ 96%]
+tests/test_utils.py::test_slugify_empty_fallback PASSED                  [ 97%]
+tests/test_utils.py::test_make_unique_slug PASSED                        [ 98%]
+tests/test_utils.py::test_make_unique_slug_exclude_id PASSED             [100%]
+
+=============================== warnings summary ===============================
+tests/test_app.py: 2 warnings
+tests/test_auth.py: 14 warnings
+tests/test_cache.py: 7 warnings
+tests/test_categories.py: 12 warnings
+tests/test_comments.py: 11 warnings
+tests/test_errors.py: 6 warnings
+tests/test_posts.py: 17 warnings
+tests/test_search.py: 10 warnings
+tests/test_utils.py: 2 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/.venv/lib/python3.13/site-packages/apispec/ext/marshmallow/openapi.py:134: UserWarning: Multiple schemas resolved to the name User. The name has been modified. Either manually add each of the schemas with a different name or provide a custom schema_name_resolver.
+    name = get_unique_schema_name(self.spec.components, name)
+
+tests/test_app.py: 2 warnings
+tests/test_auth.py: 14 warnings
+tests/test_cache.py: 7 warnings
+tests/test_categories.py: 12 warnings
+tests/test_comments.py: 11 warnings
+tests/test_errors.py: 6 warnings
+tests/test_posts.py: 17 warnings
+tests/test_search.py: 10 warnings
+tests/test_utils.py: 2 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/.venv/lib/python3.13/site-packages/apispec/ext/marshmallow/openapi.py:134: UserWarning: Multiple schemas resolved to the name Category. The name has been modified. Either manually add each of the schemas with a different name or provide a custom schema_name_resolver.
+    name = get_unique_schema_name(self.spec.components, name)
+
+tests/test_auth.py: 2 warnings
+tests/test_categories.py: 1 warning
+tests/test_comments.py: 24 warnings
+tests/test_errors.py: 1 warning
+tests/test_posts.py: 23 warnings
+tests/test_search.py: 10 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/auth_utils.py:13: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    user = User.query.get(int(user_id))
+
+tests/test_auth.py::test_refresh_token
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/auth.py:62: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    user = User.query.get(int(user_id))
+
+tests/test_categories.py::test_get_category
+tests/test_categories.py::test_get_category_not_found
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/categories.py:65: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    category = Category.query.get(category_id)
+
+tests/test_categories.py::test_update_category
+tests/test_categories.py::test_update_category_duplicate_name
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/categories.py:76: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    category = Category.query.get(category_id)
+
+tests/test_categories.py::test_delete_category
+tests/test_categories.py::test_delete_category_with_posts
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/categories.py:98: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    category = Category.query.get(category_id)
+
+tests/test_categories.py: 1 warning
+tests/test_comments.py: 9 warnings
+tests/test_errors.py: 1 warning
+tests/test_posts.py: 12 warnings
+tests/test_search.py: 9 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/posts.py:33: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    category = Category.query.get(category_id)
+
+tests/test_comments.py: 12 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/comments.py:17: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    post = Post.query.get(post_id)
+
+tests/test_comments.py::test_create_nested_comment
+tests/test_comments.py::test_create_comment_invalid_parent
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/comments.py:50: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    parent = Comment.query.get(parent_id)
+
+tests/test_comments.py::test_get_comment
+tests/test_comments.py::test_get_comment_not_found
+tests/test_comments.py::test_update_comment
+tests/test_comments.py::test_update_comment_forbidden
+tests/test_comments.py::test_delete_comment
+tests/test_comments.py::test_delete_comment_forbidden
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/comments.py:24: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    comment = Comment.query.get(comment_id)
+
+tests/test_posts.py::test_get_published_post
+tests/test_posts.py::test_get_draft_post_hidden
+tests/test_posts.py::test_get_draft_post_as_author
+tests/test_posts.py::test_get_post_not_found
+tests/test_posts.py::test_update_post
+tests/test_posts.py::test_update_post_forbidden
+tests/test_posts.py::test_delete_post
+tests/test_posts.py::test_delete_post
+tests/test_posts.py::test_delete_post_forbidden
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex1-2-backend-blog-api/app/routes/posts.py:24: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    post = Post.query.get(post_id)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.10-final-0 _______________
+
+Name                       Stmts   Miss  Cover   Missing
+--------------------------------------------------------
+app/__init__.py               46      4    91%   21, 47, 55, 67
+app/auth_utils.py             18      5    72%   20-25
+app/cache_service.py          47      1    98%   77
+app/config.py                 32      0   100%
+app/errors.py                 35      4    89%   27, 43-45
+app/extensions.py             10      0   100%
+app/models/__init__.py         5      0   100%
+app/models/category.py        15      1    93%   25
+app/models/comment.py         19      1    95%   37
+app/models/post.py            22      1    95%   44
+app/models/user.py            23      1    96%   38
+app/routes/__init__.py         6      0   100%
+app/routes/auth.py            53      1    98%   64
+app/routes/categories.py      76      4    95%   31, 63, 78, 100
+app/routes/comments.py        66      0   100%
+app/routes/posts.py          111      6    95%   74, 110, 139, 141, 143-144
+app/routes/search.py          47      1    98%   84
+app/schemas/__init__.py       97      1    99%   24
+app/utils.py                  19      0   100%
+--------------------------------------------------------
+TOTAL                        747     31    96%
+Coverage HTML written to dir docs/coverage-html
+Required test coverage of 85% reached. Total coverage: 95.85%
+======================= 86 passed, 291 warnings in 6.83s =======================
+</pre></div></body></html>

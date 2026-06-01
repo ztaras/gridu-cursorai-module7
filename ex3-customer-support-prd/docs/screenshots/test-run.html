@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>support-api — pytest</title>
+<style>
+body { margin: 0; background: #1e1e1e; color: #d4d4d4; font-family: Menlo, Monaco, Consolas, monospace; }
+.wrap { padding: 24px; }
+h1 { color: #fff; font-size: 18px; margin: 0 0 16px; }
+pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; line-height: 1.45; margin: 0; }
+.pass { color: #4ec9b0; }
+.fail { color: #f48771; }
+</style></head><body><div class="wrap"><h1>support-api — pytest</h1>
+<pre>============================= test session starts ==============================
+platform darwin -- Python 3.13.10, pytest-9.0.3, pluggy-1.6.0 -- /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 49 items
+
+tests/test_assignment_status_comments.py::TestAssignment::test_admin_manual_assign PASSED [  2%]
+tests/test_assignment_status_comments.py::TestAssignment::test_assignment_history PASSED [  4%]
+tests/test_assignment_status_comments.py::TestAssignment::test_auto_assign PASSED [  6%]
+tests/test_assignment_status_comments.py::TestAssignment::test_reassign PASSED [  8%]
+tests/test_assignment_status_comments.py::TestAssignment::test_non_admin_cannot_assign PASSED [ 10%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_valid_transition_open_to_closed PASSED [ 12%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_valid_transition_assigned_to_in_progress PASSED [ 14%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_invalid_transition PASSED [ 16%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_status_change_logged PASSED [ 18%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_status_change_notification PASSED [ 20%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_full_workflow PASSED [ 22%]
+tests/test_assignment_status_comments.py::TestStatusManagement::test_customer_cannot_change_status PASSED [ 24%]
+tests/test_assignment_status_comments.py::TestComments::test_customer_adds_comment PASSED [ 26%]
+tests/test_assignment_status_comments.py::TestComments::test_agent_adds_comment PASSED [ 28%]
+tests/test_assignment_status_comments.py::TestComments::test_internal_comment_hidden_from_customer PASSED [ 30%]
+tests/test_assignment_status_comments.py::TestComments::test_customer_cannot_add_internal_comment PASSED [ 32%]
+tests/test_assignment_status_comments.py::TestComments::test_comments_chronological PASSED [ 34%]
+tests/test_assignment_status_comments.py::TestComments::test_comment_notification PASSED [ 36%]
+tests/test_auth.py::TestAuth::test_register_success PASSED               [ 38%]
+tests/test_auth.py::TestAuth::test_register_duplicate_email PASSED       [ 40%]
+tests/test_auth.py::TestAuth::test_login_success PASSED                  [ 42%]
+tests/test_auth.py::TestAuth::test_login_invalid_credentials PASSED      [ 44%]
+tests/test_auth.py::TestAuth::test_me_requires_auth PASSED               [ 46%]
+tests/test_auth.py::TestAuth::test_me_returns_user PASSED                [ 48%]
+tests/test_auth.py::TestAuth::test_logout PASSED                         [ 51%]
+tests/test_auth.py::TestAuth::test_register_invalid_email PASSED         [ 53%]
+tests/test_auth.py::TestAuth::test_password_hashed_with_bcrypt PASSED    [ 55%]
+tests/test_errors.py::TestErrors::test_api_error_format PASSED           [ 57%]
+tests/test_errors.py::TestErrors::test_not_found PASSED                  [ 59%]
+tests/test_errors.py::TestErrors::test_health_check PASSED               [ 61%]
+tests/test_errors.py::TestErrors::test_admin_delete_ticket PASSED        [ 63%]
+tests/test_errors.py::TestErrors::test_non_admin_cannot_delete PASSED    [ 65%]
+tests/test_tickets.py::TestTicketCreation::test_create_ticket_success PASSED [ 67%]
+tests/test_tickets.py::TestTicketCreation::test_ticket_number_format PASSED [ 69%]
+tests/test_tickets.py::TestTicketCreation::test_email_confirmation_sent PASSED [ 71%]
+tests/test_tickets.py::TestTicketCreation::test_create_requires_auth PASSED [ 73%]
+tests/test_tickets.py::TestTicketCreation::test_subject_too_short PASSED [ 75%]
+tests/test_tickets.py::TestTicketCreation::test_subject_too_long PASSED  [ 77%]
+tests/test_tickets.py::TestTicketCreation::test_description_too_short PASSED [ 79%]
+tests/test_tickets.py::TestTicketCreation::test_invalid_priority PASSED  [ 81%]
+tests/test_tickets.py::TestTicketCreation::test_invalid_category PASSED  [ 83%]
+tests/test_tickets.py::TestTicketCreation::test_invalid_email PASSED     [ 85%]
+tests/test_tickets.py::TestTicketCreation::test_xss_sanitized PASSED     [ 87%]
+tests/test_tickets.py::TestTicketCreation::test_create_with_attachments PASSED [ 89%]
+tests/test_tickets.py::TestTicketCreation::test_reject_invalid_attachment_type PASSED [ 91%]
+tests/test_tickets.py::TestTicketAccess::test_customer_sees_own_tickets PASSED [ 93%]
+tests/test_tickets.py::TestTicketAccess::test_customer_cannot_see_others_tickets PASSED [ 95%]
+tests/test_tickets.py::TestTicketAccess::test_get_ticket_detail PASSED   [ 97%]
+tests/test_tickets.py::TestTicketAccess::test_admin_sees_all_tickets PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_assignment_status_comments.py: 14 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd/tests/conftest.py:74: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    return User.query.get(agent_id)
+
+tests/test_assignment_status_comments.py: 81 warnings
+tests/test_auth.py: 1 warning
+tests/test_errors.py: 4 warnings
+tests/test_tickets.py: 20 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd/app/auth_utils.py:12: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    user = User.query.get(int(user_id))
+
+tests/test_assignment_status_comments.py: 37 warnings
+tests/test_errors.py: 2 warnings
+tests/test_tickets.py: 1 warning
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd/app/routes/tickets.py:39: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    ticket = Ticket.query.get(ticket_id)
+
+tests/test_assignment_status_comments.py: 13 warnings
+  /Users/tzhipa/work/gd/ai-sandbox/gridu-cursorai-module7/ex3-customer-support-prd/app/routes/tickets.py:339: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    agent = User.query.get(data[&quot;agent_id&quot;])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.10-final-0 _______________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+app/__init__.py                     40      4    90%   16, 40, 48, 61
+app/auth_utils.py                   25      1    96%   14
+app/config.py                       35      0   100%
+app/errors.py                       44      7    84%   36, 45, 49, 53, 74-76
+app/extensions.py                   11      0   100%
+app/models/__init__.py               7      0   100%
+app/models/assignment.py            14      1    93%   33
+app/models/attachment.py            16      1    94%   25
+app/models/comment.py               15      1    93%   24
+app/models/status_history.py        14      1    93%   23
+app/models/ticket.py                26      1    96%   56
+app/models/user.py                  29      1    97%   61
+app/routes/__init__.py               3      0   100%
+app/routes/auth.py                  45      0   100%
+app/routes/tickets.py              207     25    88%   48, 102, 111, 116, 159, 170, 172, 174, 208, 264-280, 301, 333, 341, 348-349, 408
+app/schemas/__init__.py            139     15    89%   34-35, 139-140, 149-153, 157-161, 175
+app/services/__init__.py             0      0   100%
+app/services/email_service.py       29      0   100%
+app/services/ticket_service.py      85     14    84%   35, 49-53, 92, 95, 117, 142, 153-155, 158
+app/utils.py                        56      6    89%   33, 41-42, 50, 61, 75
+--------------------------------------------------------------
+TOTAL                              840     78    91%
+Coverage HTML written to dir docs/coverage-html
+Required test coverage of 85% reached. Total coverage: 90.71%
+====================== 49 passed, 173 warnings in 24.93s =======================
+</pre></div></body></html>

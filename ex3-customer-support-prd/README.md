@@ -24,11 +24,35 @@ python run.py
 
 API runs at `http://localhost:5002`. Swagger UI at `http://localhost:5002/swagger-ui`.
 
+## Screenshots
+
+### Swagger UI
+
+Interactive API documentation at `/swagger-ui`:
+
+![Swagger UI](docs/screenshots/swagger-ui.png)
+
 ## Testing
 
 ```bash
 source .venv/bin/activate
 pytest
+```
+
+The test suite uses in-memory SQLite. Coverage threshold is enforced at 85%.
+
+### Test Run Report
+
+![Test run report](docs/screenshots/test-run.png)
+
+### Coverage Report
+
+![Coverage report](docs/screenshots/coverage-report.png)
+
+To regenerate screenshots locally:
+
+```bash
+python3 ../scripts/capture_readme_screenshots.py
 ```
 
 ## API Endpoints
